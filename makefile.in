@@ -17,11 +17,11 @@
 # ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 # IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ###############################################################################
-# $Id: makefile.in,v 6.43 2025/01/17 23:09:04 tom Exp $
+# $Id: makefile.in,v 6.44 2025/09/29 08:27:58 tom Exp $
 # Makefile-template for 'conflict'
 
 THIS		= conflict
-RELEASE		= t20250117
+RELEASE		= t20250929
 
 #### Start of system configuration section. ####
 

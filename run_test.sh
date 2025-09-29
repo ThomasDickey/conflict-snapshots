@@ -1,6 +1,6 @@
 #!/bin/sh
 ###############################################################################
-# Copyright 1989-2004,2020 by Thomas E. Dickey.  All Rights Reserved.
+# Copyright 1989-2020,2025 by Thomas E. Dickey.  All Rights Reserved.
 #
 # Permission to use, copy, modify, and distribute this software and its
 # documentation for any purpose and without fee is hereby granted, provided
@@ -18,7 +18,7 @@
 # ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR
 # IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ################################################################################
-# $Id: run_test.sh,v 6.5 2020/10/11 17:32:05 tom Exp $
+# $Id: run_test.sh,v 6.6 2025/09/29 19:28:08 tom Exp $
 # Run a test to show that CONFLICT is working
 BIN=`pwd`
 PROG=$BIN/conflict
@@ -45,13 +45,13 @@ eof/
 $PROG -p -r -t.c.o. conflict
 
 # make a temporary directory
-DIR=`mktemp -d ${TMPDIR-/tmp}/conflict.XXXXXX 2>/dev/null`
+DIR=`mktemp -d "${TMPDIR-/tmp}"/conflict.XXXXXX 2>/dev/null`
 if test -z "$DIR" ; then
 	DIR=/tmp/conflict.$$
 	mkdir $DIR
 fi
 trap "cd /;rm -rf $DIR" EXIT INT QUIT HUP TERM
-cd $DIR || exit 1
+cd "$DIR" || exit 1
 
 cat <<eof/
 **

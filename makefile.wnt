@@ -1,5 +1,5 @@
 ###############################################################################
-# Copyright 1999-2004,2020 by Thomas E. Dickey.  All Rights Reserved.
+# Copyright 1999-2020,2025 by Thomas E. Dickey.  All Rights Reserved.
 #
 # Permission to use, copy, modify, and distribute this software and its
 # documentation for any purpose and without fee is hereby granted, provided
@@ -20,14 +20,14 @@
 #
 # makefile for 'conflict' on WIN32 using Microsoft Visual C++
 #
-# $Id: makefile.wnt,v 6.3 2020/10/11 14:16:33 tom Exp $
+# $Id: makefile.wnt,v 6.4 2025/09/29 19:23:25 tom Exp $
 #
 !include <ntwin32.mak>
 
 CFLAGS = $(cvars) $(cdebug) -nologo -G4 -W3 -I. -Iwin32
 LDFLAGS = -nologo -pdb:none
 
-CFLAGS	= $(CFLAGS) -DRELEASE=\"t20040327\"
+CFLAGS	= $(CFLAGS) -DRELEASE=\"t20250929\"
 
 NAME =	conflict
 OBJ = 	$(NAME).obj \
