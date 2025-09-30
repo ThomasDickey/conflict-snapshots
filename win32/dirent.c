@@ -1,5 +1,5 @@
 /******************************************************************************
- * Copyright 1999,2020 by Thomas E. Dickey.  All Rights Reserved.             *
+ * Copyright 1999-2020,2025 by Thomas E. Dickey.  All Rights Reserved.        *
  *                                                                            *
  * Permission to use, copy, modify, and distribute this software and its      *
  * documentation for any purpose and without fee is hereby granted, provided  *
@@ -17,9 +17,6 @@
  * ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR *
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.                *
  ******************************************************************************/
-
-#include <windows.h>
-#include <stdio.h>
 
 #include <dirent.h>
 

@@ -1,5 +1,5 @@
 /******************************************************************************
- * Copyright 1995-2014,2020 by Thomas E. Dickey.  All Rights Reserved.        *
+ * Copyright 1995-2020,2025 by Thomas E. Dickey.  All Rights Reserved.        *
  *                                                                            *
  * Permission to use, copy, modify, and distribute this software and its      *
  * documentation for any purpose and without fee is hereby granted, provided  *
@@ -19,7 +19,7 @@
  ******************************************************************************/
 
 /*
- * $Id: msdos.c,v 6.7 2020/10/11 14:07:20 tom Exp $
+ * $Id: msdos.c,v 6.8 2025/09/30 10:40:10 tom Exp $
  *
  * MSDOS, WIN32 (and some OS/2) support functions.
  */
@@ -69,7 +69,7 @@ same_drive(char *a, char *b)
 int
 set_directory(char *name)
 {
-    return set_drive(name) && (chdir(name) >= 0);
+    return set_drive(name) && (_chdir(name) >= 0);
 }
 
 #if SYS_MSDOS
@@ -90,33 +90,25 @@ set_drive(char *name)
 }
 #endif /* SYS_MSDOS */
 
-#if SYS_OS2 || SYS_OS2_EMX
+#if SYS_OS2 || SYS_OS2_EMX || SYS_WIN32
 #include <dos.h>		/* ...for _getdrive/_setdrive */
 
 int
 set_drive(char *name)
 {
     if (have_drive(name)) {
-	if (_chdrive(name[0] + 1 - 'A') < 0)
+	char letter = name[0];
+	if (isalpha(letter)) {
+	    letter = toupper(letter);
+	    if (_chdrive(letter + 1 - 'A') < 0)
+		return FALSE;
+	} else {
 	    return FALSE;
+	}
     }
     return TRUE;
 }
-#endif /* SYS_OS2 || SYS_OS2_EMX */
-
-#if SYS_WIN32
-#include <dos.h>		/* ...for _getdrive/_setdrive */
-
-int
-set_drive(char *name)
-{
-    if (have_drive(name)) {
-	if (_chdrive(name[0] + 1 - 'A') < 0)
-	    return FALSE;
-    }
-    return TRUE;
-}
-#endif /* SYS_WIN32 */
+#endif /* SYS_OS2 || SYS_OS2_EMX || SYS_WIN32 */
 
 #ifndef HAVE_GETOPT
 int optind;

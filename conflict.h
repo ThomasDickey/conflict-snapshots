@@ -18,10 +18,12 @@
  * IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.                *
  ******************************************************************************/
 
-/* $Id: conflict.h,v 6.17 2025/01/17 23:15:16 tom Exp $
+/* $Id: conflict.h,v 6.22 2025/09/30 10:44:55 tom Exp $
  *
  * Common/configurable definitions and types for 'conflict'.
  */
+#ifndef _CONFLICT_H
+#define _CONFLICT_H 1
 
 #ifndef HAVE_CONFIG_H
 # define HAVE_CONFIG_H 0	/* Watcom's cpp isn't ANSI... */
@@ -92,6 +94,8 @@
 #  define MAXPATHLEN    255
 #  define SYS_WIN32     1
 #  define WIN32_LEAN_AND_MEAN
+#  define _CRT_SECURE_NO_WARNINGS
+#  undef UNICODE
 #  include <windows.h>
 #  include <io.h>		/* ...to get isatty */
 #  define HAVE_DIRENT_H 1
@@ -382,8 +386,22 @@ char *my_strdup(char *s);
 #endif
 
 /*
+ * Workaround for Microsoft's inversion of POSIX.
+ */
+#if SYS_WIN32 && !(defined(__MINGW32__) || defined(__MINGW64__))
+#  define chdir(s)      _chdir(s)
+#  define fileno(s)     _fileno(s)
+#  define getcwd(s,n)   _getcwd(s,n)
+#  define isatty(s)     _isatty(s)
+#  define strdup(s)     _strdup(s)
+#  define strupr(s)     _strupr(s)
+#endif
+
+/*
  * Definitions for testing/debugging this program:
  */
 #if HAVE_DBMALLOC_H
 # include <dbmalloc.h>
 #endif
+
+#endif /* _CONFLICT_H */

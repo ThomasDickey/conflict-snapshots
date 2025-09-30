@@ -1,7 +1,7 @@
 Summary: Filename conflict listing
-# $XTermId: conflict.spec,v 1.19 2025/09/29 20:08:25 tom Exp $
+# $XTermId: conflict.spec,v 1.21 2025/09/30 09:03:29 tom Exp $
 Name: conflict
-Version: 20250929
+Version: 20250930
 Release: 1
 License: MIT
 Group: Applications/Development
@@ -52,8 +52,8 @@ strip $RPM_BUILD_ROOT%{_bindir}/%{name}
 %changelog
 # each patch should add its ChangeLog entries here
 
-* Mon Sep 29 2025 Thomas E. Dickey
-- testing conflict 20250929-1
+* Tue Sep 30 2025 Thomas E. Dickey
+- testing conflict 20250930-1
 
 * Sun Jun 27 2010 Thomas Dickey
 - initial version

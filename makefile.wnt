@@ -20,14 +20,14 @@
 #
 # makefile for 'conflict' on WIN32 using Microsoft Visual C++
 #
-# $Id: makefile.wnt,v 6.4 2025/09/29 19:23:25 tom Exp $
+# $Id: makefile.wnt,v 6.6 2025/09/30 09:03:29 tom Exp $
 #
 !include <ntwin32.mak>
 
 CFLAGS = $(cvars) $(cdebug) -nologo -G4 -W3 -I. -Iwin32
 LDFLAGS = -nologo -pdb:none
 
-CFLAGS	= $(CFLAGS) -DRELEASE=\"t20250929\"
+CFLAGS	= $(CFLAGS) -DRELEASE=\"t20250930\"
 
 NAME =	conflict
 OBJ = 	$(NAME).obj \
