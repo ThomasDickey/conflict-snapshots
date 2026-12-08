@@ -1,4 +1,4 @@
-MANIFEST for conflict, version t20250930
+MANIFEST for conflict, version t20261208
 --------------------------------------------------------------------------------
 MANIFEST                        this file
 CHANGES                         change-log for 'conflict'
@@ -26,7 +26,6 @@ package/conflict.cygport        build-script
 package/conflict.spec           build-script for conflict
 package/debian                  subdirectory
 package/debian/changelog        build-script for conflict
-package/debian/compat           build-script for conflict
 package/debian/control          build-script for conflict
 package/debian/copyright        build-script for conflict
 package/debian/docs             build-script for conflict

@@ -1,5 +1,10 @@
-$Id: CHANGES,v 6.41 2025/09/30 10:04:32 tom Exp $
+$Id: CHANGES,v 6.44 2026/12/08 10:49:33 tom Exp $
 ------------------------------------------------------------------------------
+
+2026/12/08
+	+ consolidate licenses
+	+ updated/improve configure macros
+	+ update config.guess, config.sub
 
 2025/09/30
 	+ improve win32 port

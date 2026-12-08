@@ -1,3 +1,9 @@
+conflict (20261208) unstable; urgency=low
+
+  * maintenance updates
+
+ -- Thomas E. Dickey <dickey@invisible-island.net>  Tue, 08 Dec 2026 04:59:47 -0500
+
 conflict (20250930) unstable; urgency=low
 
   * maintenance updates
